@@ -16,6 +16,12 @@ the tests near the change, so nothing that already worked can silently break.
 
 The scanner tests run on Python 3.10, 3.11, 3.12 and 3.13.
 
+GitHub Actions are pinned to full commit hashes, with the version in a comment
+(`actions/checkout@<sha>  # v7.0.1`), because a tag like `@v7` can be moved to different code.
+To update an action, read its release notes for breaking changes, then replace both the hash and
+the comment: `git ls-remote https://github.com/<owner>/<action> "refs/tags/<version>^{}"`
+prints the commit for a version tag.
+
 ## Rules
 
 - **Every bug fix adds a regression test** that fails before the fix and passes after it. Name
